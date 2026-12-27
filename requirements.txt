@@ -1,0 +1,4 @@
+# Install into the existing venv. Freeze the verified dependency set on the Pi
+# after hardware testing; these are intentionally not claimed to be a tested lock.
+openant
+dbus-fast

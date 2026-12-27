@@ -1,0 +1,3 @@
+dbus-fast==5.2.0
+openant==1.3.4
+pyusb==1.3.1

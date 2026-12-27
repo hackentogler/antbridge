@@ -1,0 +1,43 @@
+[Unit]
+Description=ANT+ to BLE cycling bridge
+Wants=bluetooth.service
+After=bluetooth.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+User=antbridge
+Group=antbridge
+SupplementaryGroups=antusb
+WorkingDirectory=/opt/antbridge
+ExecStart=/opt/antbridge/.venv/bin/python -m antbridge --device-id 33947 --wheel-mm 2105
+Environment=PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1
+Restart=always
+RestartSec=5
+TimeoutStopSec=35
+KillMode=mixed
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_NETLINK
+DevicePolicy=closed
+DeviceAllow=char-usb_device rw
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
